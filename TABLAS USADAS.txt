@@ -1,0 +1,7 @@
+CREATE TABLE producto ( id_producto INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(100) NOT NULL, marca VARCHAR(50), categoria VARCHAR(50), precio DECIMAL(10,2) NOT NULL, stock INT NOT NULL );
+
+CREATE TABLE venta ( id_venta INT AUTO_INCREMENT PRIMARY KEY, fecha DATETIME DEFAULT CURRENT_TIMESTAMP, total DECIMAL(10,2), estado VARCHAR(20) DEFAULT 'ACTIVA' );
+
+CREATE TABLE detalle_venta ( id_detalle INT AUTO_INCREMENT PRIMARY KEY, id_venta INT, id_producto INT, cantidad INT, precio_unitario DECIMAL(10,2), subtotal DECIMAL(10,2), FOREIGN KEY (id_venta) REFERENCES venta(id_venta), FOREIGN KEY (id_producto) REFERENCES producto(id_producto) );
+
+INSERT INTO producto (nombre,marca,categoria,precio,stock) VALUES ('Filtro de Aceite','Toyota','Motor',50,100), ('Pastillas de Freno','Nissan','Frenos',120,50), ('Bujia NGK','NGK','Encendido',35,80), ('Amortiguador Delantero','Hyundai','Suspension',300,20);
